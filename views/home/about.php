@@ -1,0 +1,1 @@
+<section class="hero"><h1>О магазине</h1><p><?= e($tagline) ?></p></section><section class="panel"><h2>Особенности</h2><?php foreach($benefits as $benefit): ?><p><?= e($benefit) ?></p><?php endforeach; ?></section>

@@ -1,6 +1,1 @@
-<section class="hero not-found">
-    <div class="eyebrow">ОШИБКА 404</div>
-    <h1>Страница не найдена</h1>
-    <p>Запрошенный адрес не существует.</p>
-    <a class="button" href="/">На главную</a>
-</section>
+<section class="hero"><h1>404 — <?= e($title) ?></h1><p>Запрошенная страница или товар не найдены.</p><a class="button" href="/catalog">В каталог</a></section>

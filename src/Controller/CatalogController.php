@@ -1,23 +1,19 @@
 <?php
 declare(strict_types=1);
-final class CatalogController
-{
-    public function __construct(private JsonProductRepository $products, private JsonCategoryRepository $categories) {}
-    public function index(): array
-    {
-        $categoryId = isset($_GET['category']) && ctype_digit((string) $_GET['category']) ? (int) $_GET['category'] : null;
-        $sort = (string) ($_GET['sort'] ?? 'name');
-        $products = $this->products->all();
-        if ($categoryId !== null) $products = array_values(array_filter($products, static fn(Product $p): bool => $p->categoryId === $categoryId));
-        if ($sort === 'price_asc') usort($products, static fn(Product $a, Product $b): int => $a->price <=> $b->price);
-        else usort($products, static fn(Product $a, Product $b): int => strcmp($a->name, $b->name));
-        return ['title'=>'Каталог настольных игр','products'=>$products,'categories'=>$this->categories->all(),'selectedCategory'=>$categoryId,'sort'=>$sort];
+namespace App\Controllers;
+use App\Repositories\JsonProductRepository;
+use App\Repositories\JsonCategoryRepository;
+final class CatalogController {
+    public function __construct(private JsonProductRepository $products,private JsonCategoryRepository $categories) {}
+    public function index(): array {
+        $raw=\input($_GET,'category');
+        $category=$raw===''?null:(ctype_digit($raw)?(int)$raw:0);
+        $sort=\input($_GET,'sort');
+        if(!in_array($sort,['name','price','price_asc'],true))$sort='name';
+        return \render('catalog/index',['title'=>'Каталог учебных товаров','products'=>$this->products->filtered($category,$sort),'categories'=>$this->categories->all(),'selectedCategory'=>$category,'sort'=>$sort]);
     }
-    public function show(): array
-    {
-        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-        $product = $id ? $this->products->find((int)$id) : null;
-        if ($product === null) { http_response_code(404); return ['notFound'=>true,'title'=>'Товар не найден']; }
-        return ['product'=>$product,'title'=>$product->name,'notFound'=>false];
+    public function show(): array {
+        $p=$this->products->find(\number($_GET,'id'));
+        return $p?\render('catalog/product',['title'=>$p->name,'product'=>$p]):\render('not-found',['title'=>'Товар не найден'],404);
     }
 }

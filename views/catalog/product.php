@@ -1,8 +1,1 @@
-<section class="hero">
-<div class="eyebrow"><?= htmlspecialchars($product->categoryName,ENT_QUOTES,'UTF-8') ?></div>
-<h1><?= htmlspecialchars($product->name,ENT_QUOTES,'UTF-8') ?></h1>
-<p><?= htmlspecialchars($product->description,ENT_QUOTES,'UTF-8') ?></p>
-<p><strong><?= $product->formattedPrice() ?></strong></p>
-<p>В наличии: <?= $product->stock ?> шт.</p>
-<a class="button" href="/catalog">Вернуться в каталог</a>
-</section>
+<section class="hero"><div class="eyebrow"><?= e($product->categoryName) ?></div><h1><?= e($product->name) ?></h1><p><strong><?= e($product->formattedPrice()) ?></strong></p><?php if($product->stock!==null): ?><p>В наличии: <?= $product->stock ?> шт.</p><?php endif; ?><form method="post" action="/cart/add"><input type="hidden" name="product_id" value="<?= $product->id ?>"><button class="button">В корзину</button></form><p><a class="text-link" href="/catalog">Вернуться в каталог</a></p></section>
